@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive trainer for the Corne MX split keyboard with Miryoku-style QWERTY layout, homerow mods, and 7 layers">
+  <title>Corne Trainer — Learn Your Split Keyboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="header-brand">
+        <div class="header-logo">⌨</div>
+        <div>
+          <div class="header-title">Corne Trainer</div>
+          <div class="header-subtitle">Miryoku QWERTY · 42 keys · 7 layers</div>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-block">
+          <div class="stat-value" id="stat-wpm">0</div>
+          <div class="stat-label">WPM</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value" id="stat-accuracy">100</div>
+          <div class="stat-label">Accuracy %</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Streak</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Selector -->
+    <div class="mode-section" id="mode-section">
+      <div class="mode-card active" data-mode="explore" id="mode-explore">
+        <div class="mode-icon">🔍</div>
+        <div class="mode-name">Explore</div>
+        <div class="mode-desc">Browse layers & key bindings</div>
+      </div>
+      <div class="mode-card" data-mode="practice" id="mode-practice">
+        <div class="mode-icon">⌨️</div>
+        <div class="mode-name">Practice</div>
+        <div class="mode-desc">Type prompts with your layout</div>
+      </div>
+      <div class="mode-card" data-mode="quiz" id="mode-quiz">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-name">Quiz</div>
+        <div class="mode-desc">Find the highlighted key</div>
+      </div>
+    </div>
+
+    <!-- Layer Tabs -->
+    <div class="layer-tabs" id="layer-tabs"></div>
+
+    <!-- Keyboard Visualization -->
+    <div class="keyboard-container" id="keyboard-container">
+      <span class="keyboard-label" id="keyboard-layer-name">BASE LAYER</span>
+      <div class="keyboard-split" id="keyboard-split">
+        <!-- Left Half -->
+        <div class="keyboard-half left" id="kb-left"></div>
+        <!-- Right Half -->
+        <div class="keyboard-half right" id="kb-right"></div>
+      </div>
+    </div>
+
+    <!-- Key Info Panel -->
+    <div class="info-panel" id="info-panel">
+      <h3>Key Details</h3>
+      <div class="key-info-display" id="key-info-display">
+        <div class="key-info-main" id="key-info-main">—</div>
+        <div class="key-info-details" id="key-info-details">
+          <p class="detail-label">Hover or click a key to see details</p>
+          <p>Position, layer behavior, homerow mods, and combos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice Area (hidden by default) -->
+    <div class="practice-area" id="practice-area" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="practice-title" style="margin-bottom:0;">Typing Practice</div>
+        <span class="layer-badge" id="practice-layer-badge">BASE Layer</span>
+      </div>
+      <div class="controls-bar">
+        <button class="btn" id="btn-new-prompt" onclick="newPrompt()">
+          <span class="btn-icon">↻</span> New Prompt
+        </button>
+        <button class="btn" id="btn-reset" onclick="resetPractice()">
+          <span class="btn-icon">⟲</span> Reset
+        </button>
+      </div>
+      <div class="practice-prompt" id="practice-prompt"></div>
+    </div>
+
+    <!-- Quiz Area (hidden by default) -->
+    <div class="practice-area" id="quiz-area" style="display:none;">
+      <div class="practice-title">Key Quiz</div>
+      <div class="controls-bar">
+        <button class="btn" id="btn-next-quiz" onclick="nextQuizQuestion()">
+          <span class="btn-icon">→</span> Next Question
+        </button>
+      </div>
+      <div class="practice-prompt" id="quiz-prompt" style="font-size:18px;">
+        Press the highlighted key on your keyboard!
+      </div>
+    </div>
+
+    <!-- Combos Reference -->
+    <div class="combos-panel" id="combos-panel">
+      <div class="practice-title">Combo Reference — 14 Combos</div>
+      <div class="combos-grid" id="combos-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
